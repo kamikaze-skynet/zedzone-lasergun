@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-01)
+- Loot fix: the game builds its table of items that lie on room floors before Workshop items are added, so modded
+  items could never spawn on floors. The mod now rebuilds that table once all mods are loaded (and when the mod list
+  changes), so these items drop on floors again. The log shows the new table size and each item's chance per roll.
+
+
 ## 1.1.0 (2026-11-17)
 - New Laser Battery Pack: a rechargeable battery with 2000 energy, about 50 shots. The rifle uses battery feeding:
   R swaps a pack in, firing drains it, the game's chargers refill it. Game batteries also fit (fewer shots).

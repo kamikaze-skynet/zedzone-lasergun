@@ -12,6 +12,7 @@ namespace LaserGun
             Patch(h, typeof(BasicBullet), nameof(BasicBullet.HitCharacter), nameof(HitCharacter_Pre), nameof(HitCharacter_Post));
             Patch(h, typeof(BasicBullet), nameof(BasicBullet.OnHit), null, nameof(OnHit_Post));
             Patch(h, typeof(ModLoader), nameof(ModLoader.LoadAll), null, nameof(LoadAll_Post));
+            Patch(h, typeof(ModLoader), nameof(ModLoader.SyncRuntimeMods), null, nameof(SyncMods_Post));
             Patch(h, typeof(BasicRangedWeapon), nameof(BasicRangedWeapon.CanFire), null, nameof(CanFire_Post));
             Patch(h, typeof(BasicRangedWeapon), nameof(BasicRangedWeapon.Fire), nameof(Fire_Pre), nameof(Fire_Post));
             Patch(h, typeof(BasicRangedWeapon), nameof(BasicRangedWeapon.LateUpdate), null, nameof(WeaponLate_Post));
@@ -48,6 +49,14 @@ namespace LaserGun
             try { Bundled.LoadMissing(); } catch (Exception e) { PLog.Error("Loading bundled items failed", e); }
             try { Power.Check(); } catch (Exception e) { PLog.Error("Battery setup failed", e); }
             try { Crafting.Apply(); } catch (Exception e) { PLog.Error("Crafting recipes failed", e); }
+            try { LootTable.Refresh("mods loaded", OurGuids); } catch (Exception e) { PLog.Error("Loot table refresh failed", e); }
+        }
+
+        static readonly string[] OurGuids = { "93b81951-6391-4707-beb4-0ea971889dc7", "cef9bff0-579f-401b-a5a2-890dc6fd3ec8" };
+
+        static void SyncMods_Post()
+        {
+            try { LootTable.Refresh("mod list changed", OurGuids); } catch (Exception e) { PLog.Error("Loot table refresh failed", e); }
         }
 
         static bool _diagWarned;
